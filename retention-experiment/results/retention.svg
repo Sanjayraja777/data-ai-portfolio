@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="366" viewBox="0 0 960 366">
+<title>Return-rate differences for day seven and day one</title>
+<rect width="960" height="366" rx="15" fill="#f3f7f6"/>
+<g font-family="Arial, sans-serif" fill="#16353d">
+<text x="38" y="49" font-size="26" font-weight="bold">Fewer players returned on day seven with the later gate</text>
+<text x="38" y="82" font-size="17" fill="#50676c">Level 40 minus level 30, in percentage points. Lines show 95% confidence intervals.</text><path d="M190.0 115v156" stroke="#cedbd9" stroke-width="1.5"/><text x="190.0" y="298" text-anchor="middle" font-size="16">-1.5</text><path d="M340.0 115v156" stroke="#cedbd9" stroke-width="1.5"/><text x="340.0" y="298" text-anchor="middle" font-size="16">-1</text><path d="M490.0 115v156" stroke="#cedbd9" stroke-width="1.5"/><text x="490.0" y="298" text-anchor="middle" font-size="16">-0.5</text><path d="M640.0 115v156" stroke="#657e85" stroke-width="1.5"/><text x="640.0" y="298" text-anchor="middle" font-size="16">0</text><path d="M790.0 115v156" stroke="#cedbd9" stroke-width="1.5"/><text x="790.0" y="298" text-anchor="middle" font-size="16">0.5</text><text x="38" y="156" font-weight="bold" font-size="20">Day 7</text>
+<path d="M241.5534274334337 150H546.3686736542115M241.5534274334337 141v18M546.3686736542115 141v18" stroke="#aa472f" stroke-width="4"/>
+<circle cx="393.9610505438226" cy="150" r="10" stroke="#fff" stroke-width="3" fill="#aa472f"/>
+<text x="922" y="156" text-anchor="end" fill="#aa472f" font-size="21" font-weight="bold">-0.82 pp</text><text x="38" y="238" font-weight="bold" font-size="20">Day 1</text>
+<path d="M268.2268165166435 232H657.4629962428689M268.2268165166435 223v18M657.4629962428689 223v18" stroke="#59688d" stroke-width="4"/>
+<circle cx="462.84490637975625" cy="232" r="10" stroke="#fff" stroke-width="3" fill="#59688d"/>
+<text x="922" y="238" text-anchor="end" fill="#59688d" font-size="21" font-weight="bold">-0.59 pp</text><text x="38" y="338" font-size="15" fill="#50676c">Cookie Cats A/B test   /   90,189 assigned players   /   Check the intended traffic split before rollout.</text></g></svg>

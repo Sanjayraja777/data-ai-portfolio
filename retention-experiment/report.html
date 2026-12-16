@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Player retention · Sanjay Raja</title><style>*{box-sizing:border-box} :root{--ink:#132e36;--muted:#4e666f;--edge:#d3dedc;--paper:#f5f7f5;--teal:#007465;--brick:#ad452e;--indigo:#414eac}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.52 "Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums}
+header{background:#112f36;color:white}.frame,main{width:min(1100px,92%);margin:auto}.frame,.row,nav,.brand,.filters,.legend{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.frame,.row{justify-content:space-between}.frame{min-height:72px}.brand{font-size:17px;font-weight:bold;letter-spacing:-.3px}.brand svg{width:34px;height:34px}
+nav{gap:22px}button,select{font:inherit;cursor:pointer}nav button{padding:22px 0;border:none;border-bottom:3px solid transparent;background:none;color:#c5d5d3;font-size:15px;font-weight:600}
+nav button[aria-pressed=true]{color:white;border-color:#8ce2c6}button:hover{filter:brightness(1.15)}:focus-visible{outline:3px solid #e7a12b;outline-offset:3px}
+main{padding:36px 0 28px}p,h1,h2,h3{margin:0}h1{font-size:clamp(31px,4vw,48px);letter-spacing:-1.55px;line-height:1.13;margin:8px 0 12px}
+h2{font-size:21px;letter-spacing:-.5px;line-height:1.25}h3{font-size:16px}p{color:var(--muted)}.intro{font-size:18px;max-width:865px}
+.kicker{font:700 12px/1.4 Consolas,monospace;letter-spacing:1.5px;text-transform:uppercase;color:var(--teal)}
+.panel,.metrics{background:white;border:1px solid var(--edge);border-radius:13px;padding:24px}.panel{min-width:0}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);margin:16px 0;padding:20px 4px}.metrics div{padding:0 20px;border-right:1px solid var(--edge)}
+.metrics div:last-child{border-right:none}.metrics span,.metrics small{display:block;font-size:14px;color:var(--muted)}
+.metrics strong{font-size:clamp(25px,3vw,34px);display:block;line-height:1.4;letter-spacing:-1.2px}.accent{color:var(--teal)}.loss{color:var(--brick)}
+.split{display:grid;grid-template-columns:1.42fr 1fr;gap:16px}.sub{font-size:14px;margin:5px 0 15px}.filters{margin-top:25px;gap:10px;font-size:14px;font-weight:600}
+select,.action{padding:8px 10px;border:1px solid #c2d0ce;border-radius:7px;background:white;color:var(--ink);font-size:14px;font-weight:600}
+label select{margin-left:5px}.action{margin-left:auto;color:var(--teal);border-color:#80b9ad}.callout{background:#e2f3ec;color:#154f45;border-left:4px solid var(--teal);padding:15px 20px;margin-top:16px;border-radius:0 9px 9px 0}
+.callout b{margin-right:5px}.minor{margin-top:16px}.minor p{margin-top:7px;font-size:15px}
+table{width:100%;border-collapse:collapse;font-size:14px;text-align:right}th{font-size:13px;color:var(--muted);font-weight:600}td,th{padding:9px 5px;border-bottom:1px solid #e2eae8}
+tr:last-child td{border:none}td:first-child,th:first-child{text-align:left}td:first-child{font-weight:600}a{color:var(--teal)}
+footer{font-size:13px;color:var(--muted);padding:20px 1px}summary{cursor:pointer;font-weight:600}details{margin-top:20px}
+details p{margin-top:10px;font-size:15px;max-width:940px}.legend{gap:20px;font-size:13px;color:var(--muted)}.legend span:before{display:inline-block;content:"";height:3px;width:20px;vertical-align:middle;background:var(--c);margin-right:6px}
+.viz{width:100%;display:block;margin:8px 0 0;overflow:visible}.tablewrap{overflow-x:auto}
+.notes{margin-top:15px;font-size:14px}#allocation{margin:10px 0}.meter{height:22px;border-radius:5px;display:flex;overflow:hidden;margin:6px 0 3px}.meter i{background:var(--indigo)}.meter i:last-child{background:var(--teal)}.meterLabels{display:flex;justify-content:space-between;font-size:13px}
+@media(max-width:850px){.split{grid-template-columns:1fr}.metrics{grid-template-columns:1fr 1fr;row-gap:14px}.metrics div:nth-child(2){border:none}.metrics div{padding:0 14px}.panel{padding:18px}.intro{font-size:16px}}
+@media(max-width:600px){.frame{display:block;padding-top:13px}.brand{font-size:16px}nav button{padding:12px 0 10px;font-size:14px}nav{gap:18px}main{padding-top:23px}
+.metrics{padding:15px 0}.metrics small,.metrics span{font-size:12px}.metrics div{padding:0 11px}.metrics strong{font-size:24px}.action{margin-left:0}.filters label{display:flex;flex-direction:column;gap:3px}label select{margin-left:0}th,td{font-size:12px;padding:8px 3px}.panel{padding:15px}.callout{padding:13px 15px}.kicker{font-size:11px}.legend{gap:10px}}
+@media print{body{background:white}header{background:white;color:var(--ink)}nav,.filters,.action{display:none}.panel,.callout{break-inside:avoid}main{padding-top:8px}}
+</style></head>
+<body><header><div class="frame"><div class="brand"><svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="9" fill="#99e8c9"/><path d="M9 26v-8m9 8V9m9 17V14" fill="none" stroke="#112f36" stroke-width="4"/></svg>Merugu Sanjay Raja</div><span style="font-size:14px">Data analytics portfolio</span></div></header>
+<noscript>Open this file in a browser with JavaScript enabled to see the analysis.</noscript>
+<main id="experiment">
+<div class="kicker">Product analytics &nbsp; / &nbsp; Cookie Cats A/B test</div>
+<h1>Should the first gate move to level 40?</h1>
+<p class="intro">A gate pauses a player’s progress. This test compares the original level 30 gate with a later one. Fewer players in the later group came back after seven days.</p>
+<div class="filters"><label>Return window <select id="window"><option value="0">Day 7 · primary</option><option value="1">Day 1 · secondary</option></select></label><button class="action" id="exportExp">Download comparison ↓</button></div>
+<div class="metrics" id="expMetrics" aria-live="polite"></div>
+<div class="split">
+<section class="panel"><h2>How large is the difference?</h2>
+<p class="sub">Level 40 minus level 30, in percentage points. The line spans the 95% confidence interval.</p>
+<div id="effect"></div><p id="meaning" class="notes"></p></section>
+<section class="panel"><h2>Was traffic split as planned?</h2>
+<p class="sub">The intended split is unknown. Try different assumptions about the share assigned to level 30.</p>
+<div id="splitMeter"></div>
+<label for="allocation" style="font-size:14px">Assumed share</label> <select id="allocation"><option value="0">50.0%</option><option value="1">49.5%</option><option value="2">50.5%</option></select>
+<p id="ratio" aria-live="polite" style="font-size:14px"></p>
+</section></div>
+<div class="callout"><b>Recommendation</b> Keep level 30 for now. Check assignment logs, player exclusions and the intended split before attributing the gap to gate placement.</div>
+<section class="panel minor"><h2>One player changes the engagement story</h2>
+<p id="outlier"></p><div class="tablewrap"><table><thead><tr><th>Gate</th><th>Players</th><th>Median rounds</th><th>Mean rounds</th><th>Maximum</th><th>Mean without top player</th></tr></thead><tbody id="rounds"></tbody></table></div>
+<p>Removing one maximum from each group is a sensitivity check. All players remain in the retention comparison.</p></section>
+<details><summary>Metric definitions and statistical methods</summary>
+<p>Each rate divides returning players by everyone assigned to that gate. The day 7 flag is independent of whether someone returned on day 1 in the calculation. This analysis treats day 7 as the primary outcome. The original test plan is unavailable.</p>
+<p>Each difference uses a two-sided pooled z-test and a 95% normal interval with unpooled standard errors. Intervals are per outcome. The allocation check uses Pearson’s chi-square test with one degree of freedom. The alternative splits illustrate sensitivity and cannot validate the experiment.</p></details>
+<footer>Source &nbsp; <a href="https://github.com/ryanschaub/Mobile-Games-A-B-Testing-with-Cookie-Cats/blob/master/cookie_cats.csv">Cookie Cats player data</a> &nbsp; · &nbsp; Public data reanalysis with Python and SQLite</footer>
+<script>
+(()=>{
+const D={"arms": [{"arm": "gate_30", "assigned": 44700, "returned_d1": 20034, "returned_d7": 8502, "returned_both": 6676, "only_d7": 1826, "total_rounds": 2344795, "largest": 49854}, {"arm": "gate_40", "assigned": 45489, "returned_d1": 20119, "returned_d7": 8279, "returned_both": 6506, "only_d7": 1773, "total_rounds": 2333530, "largest": 2640}], "effects": [{"metric": "returned_d7", "rate_30": 0.19020134228187918, "rate_40": 0.18200004396667327, "diff_pp": -0.8201298315205913, "lower_pp": -1.3281552418885543, "upper_pp": -0.31210442115262815, "p_two_sided": 0.0015542499756143289, "per_10000": -82.01298315205912}, {"metric": "returned_d1", "rate_30": 0.4481879194630872, "rate_40": 0.44228274967574577, "diff_pp": -0.5905169787341458, "lower_pp": -1.2392439449445216, "upper_pp": 0.05820998747622999, "p_two_sided": 0.07440965529691916, "per_10000": -59.051697873414575}], "allocation": [{"assumed_share_30": 0.5, "actual_share_30": 0.49562585237667567, "chi_square": 6.9024049496058275, "p_value": 0.00860798781083624}, {"assumed_share_30": 0.495, "actual_share_30": 0.49562585237667567, "chi_square": 0.14131908151397768, "p_value": 0.7069731723856918}, {"assumed_share_30": 0.505, "actual_share_30": 0.49562585237667567, "chi_square": 31.70447539714552, "p_value": 1.7950806207069407e-08}], "engagement": [{"arm": "gate_30", "assigned": 44700, "mean_rounds": 52.45626398210291, "median_rounds": 17.0, "max_rounds": 49854, "mean_drop_one_max": 51.342110561757536}, {"arm": "gate_40", "assigned": 45489, "mean_rounds": 51.29877552814966, "median_rounds": 16.0, "max_rounds": 2640, "mean_drop_one_max": 51.24186598663384}]}, el=id=>document.getElementById(id), fmt=x=>x.toLocaleString('en-US'), pp=x=>x.toFixed(2).replace('-','−'), pval=x=>x<.0001?'&lt; 0.0001':'= '+x.toFixed(4);
+function draw(){
+ const r=D.effects[+el('window').value], [a,b]=D.arms, total=a.assigned+b.assigned;
+ const card=(k,v,sub,cls='')=>'<div><span>'+k+'</span><strong class="'+cls+'">'+v+'</strong><small>'+sub+'</small></div>';
+ el('expMetrics').innerHTML=card('Players',fmt(total),'Two test groups')+card('Level 30 return rate',(r.rate_30*100).toFixed(2)+'%',fmt(a[r.metric])+' returned')+card('Level 40 return rate',(r.rate_40*100).toFixed(2)+'%',fmt(b[r.metric])+' returned')+card('Difference',pp(r.diff_pp)+' pp','Two-sided p '+pval(r.p_two_sided),'loss');
+ const W=Math.max(270,el('effect').clientWidth), L=24, x=v=>L+(v+1.6)*(W-2*L)/2.2;
+ let svg='<svg class="viz" viewBox="0 0 '+W+' 151" role="img" aria-label="Difference '+pp(r.diff_pp)+' percentage points. 95 percent interval from '+pp(r.lower_pp)+' to '+pp(r.upper_pp)+'.">';
+ for(let i of [-1.5,-1,-.5,0,.5])svg+='<path d="M'+x(i)+' 12v97" stroke="'+(i?'#dbe3e4':'#52717b')+'" stroke-dasharray="'+(i?'2 3':'5 3')+'"/><text x="'+x(i)+'" y="130" text-anchor="middle" fill="#526971" font-size="12">'+i+'</text>';
+ let l=x(r.lower_pp),u=x(r.upper_pp),v=x(r.diff_pp);
+ svg+='<path d="M'+l+' 66H'+u+' M'+l+' 57v18 M'+u+' 57v18" stroke="#ad452e" stroke-width="3"/><circle cx="'+v+'" cy="66" r="8" fill="#ad452e" stroke="white" stroke-width="2"/>';
+ for(let [pos,y,t] of [[l,96,pp(r.lower_pp)],[u,96,pp(r.upper_pp)],[v,40,pp(r.diff_pp)+' pp']])svg+='<text x="'+pos+'" y="'+y+'" text-anchor="middle" font-size="'+(y==40?17:13)+'" font-weight="600" fill="#823c2b">'+t+'</text>';
+ el('effect').innerHTML=svg+'</svg>';
+ el('meaning').textContent='The observed gap amounts to about '+Math.abs(Math.round(r.per_10000))+' fewer returns per 10,000 players at level 40. '+(r.upper_pp<0?'The interval falls below zero.':'The interval includes zero, so this result is inconclusive.');
+}
+const [a,b]=D.arms,sa=a.assigned/(a.assigned+b.assigned)*100;
+el('splitMeter').innerHTML='<div class="meter"><i style="width:'+sa+'%"></i><i style="flex:1"></i></div><div class="meterLabels"><span>Level 30 · '+fmt(a.assigned)+'</span><span>Level 40 · '+fmt(b.assigned)+'</span></div>';
+function allocation(){let r=D.allocation[+el('allocation').value];el('ratio').innerHTML='Level 30 received <b>'+sa.toFixed(2)+'%</b> of players. With this assumption, p '+pval(r.p_value)+'. '+(r.p_value<.01?'Verify the allocation before rollout.':'This split is consistent with the counts. Confirm it in the experiment plan.')}
+const [g,h]=D.engagement;
+el('rounds').innerHTML=D.engagement.map((r,i)=>'<tr><td>'+(i?40:30)+'</td><td>'+fmt(r.assigned)+'</td><td>'+r.median_rounds+'</td><td>'+r.mean_rounds.toFixed(2)+'</td><td>'+fmt(r.max_rounds)+'</td><td>'+r.mean_drop_one_max.toFixed(2)+'</td></tr>').join('');
+el('outlier').textContent='One level 30 player logged '+fmt(g.max_rounds)+' rounds. Without each group’s highest value, the gap in mean rounds drops from '+(g.mean_rounds-h.mean_rounds).toFixed(2)+' to '+(g.mean_drop_one_max-h.mean_drop_one_max).toFixed(2)+'.';
+el('exportExp').onclick=()=>{const rows=D.effects, a=document.createElement('a');a.href='data:text/csv;charset=utf-8,'+encodeURIComponent([Object.keys(rows[0]),...rows.map(Object.values)].join('\n'));a.download='retention_effects.csv';a.click()};
+el('window').onchange=draw;el('allocation').onchange=allocation;window.addEventListener('resize',draw);window.addEventListener('tabchange',draw);draw();allocation()
+})();
+</script></main>
+</body></html>

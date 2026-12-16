@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bike demand · Sanjay Raja</title><style>*{box-sizing:border-box} :root{--ink:#132e36;--muted:#4e666f;--edge:#d3dedc;--paper:#f5f7f5;--teal:#007465;--brick:#ad452e;--indigo:#414eac}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.52 "Segoe UI",Arial,sans-serif;font-variant-numeric:tabular-nums}
+header{background:#112f36;color:white}.frame,main{width:min(1100px,92%);margin:auto}.frame,.row,nav,.brand,.filters,.legend{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.frame,.row{justify-content:space-between}.frame{min-height:72px}.brand{font-size:17px;font-weight:bold;letter-spacing:-.3px}.brand svg{width:34px;height:34px}
+nav{gap:22px}button,select{font:inherit;cursor:pointer}nav button{padding:22px 0;border:none;border-bottom:3px solid transparent;background:none;color:#c5d5d3;font-size:15px;font-weight:600}
+nav button[aria-pressed=true]{color:white;border-color:#8ce2c6}button:hover{filter:brightness(1.15)}:focus-visible{outline:3px solid #e7a12b;outline-offset:3px}
+main{padding:36px 0 28px}p,h1,h2,h3{margin:0}h1{font-size:clamp(31px,4vw,48px);letter-spacing:-1.55px;line-height:1.13;margin:8px 0 12px}
+h2{font-size:21px;letter-spacing:-.5px;line-height:1.25}h3{font-size:16px}p{color:var(--muted)}.intro{font-size:18px;max-width:865px}
+.kicker{font:700 12px/1.4 Consolas,monospace;letter-spacing:1.5px;text-transform:uppercase;color:var(--teal)}
+.panel,.metrics{background:white;border:1px solid var(--edge);border-radius:13px;padding:24px}.panel{min-width:0}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);margin:16px 0;padding:20px 4px}.metrics div{padding:0 20px;border-right:1px solid var(--edge)}
+.metrics div:last-child{border-right:none}.metrics span,.metrics small{display:block;font-size:14px;color:var(--muted)}
+.metrics strong{font-size:clamp(25px,3vw,34px);display:block;line-height:1.4;letter-spacing:-1.2px}.accent{color:var(--teal)}.loss{color:var(--brick)}
+.split{display:grid;grid-template-columns:1.42fr 1fr;gap:16px}.sub{font-size:14px;margin:5px 0 15px}.filters{margin-top:25px;gap:10px;font-size:14px;font-weight:600}
+select,.action{padding:8px 10px;border:1px solid #c2d0ce;border-radius:7px;background:white;color:var(--ink);font-size:14px;font-weight:600}
+label select{margin-left:5px}.action{margin-left:auto;color:var(--teal);border-color:#80b9ad}.callout{background:#e2f3ec;color:#154f45;border-left:4px solid var(--teal);padding:15px 20px;margin-top:16px;border-radius:0 9px 9px 0}
+.callout b{margin-right:5px}.minor{margin-top:16px}.minor p{margin-top:7px;font-size:15px}
+table{width:100%;border-collapse:collapse;font-size:14px;text-align:right}th{font-size:13px;color:var(--muted);font-weight:600}td,th{padding:9px 5px;border-bottom:1px solid #e2eae8}
+tr:last-child td{border:none}td:first-child,th:first-child{text-align:left}td:first-child{font-weight:600}a{color:var(--teal)}
+footer{font-size:13px;color:var(--muted);padding:20px 1px}summary{cursor:pointer;font-weight:600}details{margin-top:20px}
+details p{margin-top:10px;font-size:15px;max-width:940px}.legend{gap:20px;font-size:13px;color:var(--muted)}.legend span:before{display:inline-block;content:"";height:3px;width:20px;vertical-align:middle;background:var(--c);margin-right:6px}
+.viz{width:100%;display:block;margin:8px 0 0;overflow:visible}.tablewrap{overflow-x:auto}
+.notes{margin-top:15px;font-size:14px}#allocation{margin:10px 0}.meter{height:22px;border-radius:5px;display:flex;overflow:hidden;margin:6px 0 3px}.meter i{background:var(--indigo)}.meter i:last-child{background:var(--teal)}.meterLabels{display:flex;justify-content:space-between;font-size:13px}
+@media(max-width:850px){.split{grid-template-columns:1fr}.metrics{grid-template-columns:1fr 1fr;row-gap:14px}.metrics div:nth-child(2){border:none}.metrics div{padding:0 14px}.panel{padding:18px}.intro{font-size:16px}}
+@media(max-width:600px){.frame{display:block;padding-top:13px}.brand{font-size:16px}nav button{padding:12px 0 10px;font-size:14px}nav{gap:18px}main{padding-top:23px}
+.metrics{padding:15px 0}.metrics small,.metrics span{font-size:12px}.metrics div{padding:0 11px}.metrics strong{font-size:24px}.action{margin-left:0}.filters label{display:flex;flex-direction:column;gap:3px}label select{margin-left:0}th,td{font-size:12px;padding:8px 3px}.panel{padding:15px}.callout{padding:13px 15px}.kicker{font-size:11px}.legend{gap:10px}}
+@media print{body{background:white}header{background:white;color:var(--ink)}nav,.filters,.action{display:none}.panel,.callout{break-inside:avoid}main{padding-top:8px}}
+</style></head>
+<body><header><div class="frame"><div class="brand"><svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="9" fill="#99e8c9"/><path d="M9 26v-8m9 8V9m9 17V14" fill="none" stroke="#112f36" stroke-width="4"/></svg>Merugu Sanjay Raja</div><span style="font-size:14px">Data analytics portfolio</span></div></header>
+<noscript>Open this file in a browser with JavaScript enabled to see the analysis.</noscript>
+<main id="demand">
+<div class="kicker">Operations analytics &nbsp; / &nbsp; Capital Bikeshare</div>
+<h1>How many rentals should we expect tomorrow?</h1>
+<p class="intro">Across the second half of 2012, a 28-day median for the same hour and day type beat last week’s count. It still overpredicted demand, especially late in the year.</p>
+<div class="filters">
+<label>Test period <select id="month"><option value="">Jul–Dec 2012</option><option value="07">July</option><option value="08">August</option><option value="09">September</option><option value="10">October</option><option value="11">November</option><option value="12">December</option></select></label>
+<label>Day type <select id="kind"><option value="">All days</option><option value="1">Workdays</option><option value="0">Weekends &amp; holidays</option></select></label>
+<label>History <select id="pairs"><option value="0">All observed hours</option><option value="1">Exact week pairs</option></select></label>
+<button class="action" id="exportBike">Download hours ↓</button></div>
+<div class="metrics" id="bikeMetrics" aria-live="polite"></div>
+<div class="split"><section class="panel">
+<h2>Where do the forecasts miss?</h2><p class="sub">Mean rentals by hour of day across the selected dates.</p>
+<div class="legend"><span style="--c:#142f36">Observed</span><span style="--c:#007465">Day type</span><span style="--c:#727ac4">Last week</span></div>
+<div id="curve"></div><p class="notes" id="peak"></p>
+</section>
+<section class="panel"><h2>Errors by method</h2><p class="sub">Lower mean absolute error (MAE) is better. Positive bias means the forecast ran high.</p>
+<table><thead><tr><th>Method</th><th>MAE</th><th>Bias</th><th>WAPE</th></tr></thead><tbody id="comparison"></tbody></table>
+<p id="subset" class="notes"></p></section></div>
+<div class="callout"><b>Planning decision</b> Use the day-type median as a starting point for hourly demand. Flag holidays and disruption dates for review. These system totals cannot determine how many bikes to place at each station.</div>
+<section class="panel minor"><h2>How the method was selected</h2>
+<p>January–June 2012 determined the choice. July–December tested it on later dates. Each forecast uses only completed days, with new observations added as the test period progresses. The comparison below always shows both full periods.</p>
+<div class="tablewrap"><table><thead><tr><th>Forecast</th><th>Validation MAE</th><th>Test MAE</th><th>Test bias</th></tr></thead><tbody id="validation"></tbody></table></div></section>
+<details><summary>Forecast rules, gaps and error definitions</summary>
+<p>Last week uses the count at the same hour seven calendar days earlier. The weekday median uses up to four previous occurrences of that weekday and hour. The day-type median matches the hour and workday flag within the prior 28 days. Actual weather and same-day counts never enter the forecast.</p>
+<p>The source contains 17,379 hourly records across 2011–12. It omits 165 calendar hours. Missing target hours are excluded. When last week’s count is unavailable, the baseline uses the weekday median, then the day-type median if needed. Exact week pairs exclude such substitutions.</p>
+<p>MAE averages absolute errors in rentals per hour. Bias averages forecast minus actual. Weighted absolute percentage error (WAPE) divides the sum of absolute errors by total rentals. The chart averages each line by hour, while error metrics compare the original hourly values.</p></details>
+<footer>Source &nbsp; <a href="https://doi.org/10.24432/C5W894">H. Fanaee-T, Bike Sharing, UCI Machine Learning Repository</a> &nbsp; · &nbsp; <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> &nbsp; · &nbsp; Forecasts derived from the hourly data</footer>
+<script>
+(()=>{
+const D=__RESULTS__, el=id=>document.getElementById(id),fmt=x=>x.toLocaleString('en-US'),names={day_type:'Day type',four_weeks:'Weekday',last_week:'Last week'},idx={day_type:6,four_weeks:5,last_week:4};
+const sum=(rows,f)=>rows.reduce((s,r)=>s+f(r),0), signed=v=>(v>=0?'+':'')+v.toFixed(1);
+const keys=Object.keys(names);let selected=[];
+el('validation').innerHTML=keys.map(m=>{let [a,b]=['validation','test'].map(p=>D.scores.find(r=>r.method==m&&r.period==p));return '<tr><td>'+names[m]+(m===D.winner?' ✓':'')+'</td><td>'+a.mae.toFixed(2)+'</td><td>'+b.mae.toFixed(2)+'</td><td>'+signed(b.bias)+'</td></tr>'}).join('');
+function draw(){
+ const month=el('month').value,work=el('kind').value,exact=+el('pairs').value;
+ selected=D.hours.filter(r=>(!month||r[0].slice(5,7)===month)&&(!work||r[2]===+work)&&(!exact||!r[7]));
+ const n=selected.length,total=sum(selected,r=>r[3]),results=keys.map(m=>{
+   const v=idx[m],abs=sum(selected,r=>Math.abs(r[3]-r[v]));
+   return {m,mae:abs/n,bias:sum(selected,r=>r[v]-r[3])/n,wape:abs/total};
+ });
+ const [chosen,weekday,base]=results,delta=(1-chosen.mae/base.mae)*100;
+ const card=(k,v,sub,c='')=>'<div><span>'+k+'</span><strong class="'+c+'">'+v+'</strong><small>'+sub+'</small></div>';
+ el('bikeMetrics').innerHTML=card('Hours tested',fmt(n),fmt(total)+' rentals')+card('Last week MAE',base.mae.toFixed(2),'Rentals per hour')+card('Day type MAE',chosen.mae.toFixed(2),'Rentals per hour')+card('Day type error',Math.abs(delta).toFixed(1)+'%',(delta>=0?'Lower':'Higher')+' than last week',delta>=0?'accent':'loss');
+ el('comparison').innerHTML=results.map(r=>'<tr><td>'+names[r.m]+'</td><td>'+r.mae.toFixed(2)+'</td><td>'+signed(r.bias)+'</td><td>'+(r.wape*100).toFixed(1)+'%</td></tr>').join('');
+ const best=results.reduce((a,b)=>a.mae<b.mae?a:b);
+ el('subset').textContent=names[best.m]+' has the lowest error in this selection. '+(exact?'Each baseline uses an exact match from seven days earlier.':fmt(sum(selected,r=>r[7]))+' hours used a substitute for last week’s missing count.');
+ const series=Array.from({length:24},(_,h)=>{let rows=selected.filter(r=>r[1]===h);return [3,6,4].map(i=>sum(rows,r=>r[i])/rows.length)});
+ let W=Math.max(275,el('curve').clientWidth),H=216,top=Math.ceil(Math.max(...series.flat())/200)*200;
+ const x=i=>32+i*(W-48)/23,y=v=>H-29-(H-46)*v/top;
+ let svg='<svg class="viz" role="img" aria-label="Average actual and forecast rentals by hour" viewBox="0 0 '+W+' '+H+'">';
+ for(let i=0;i<=4;i++){let v=i*top/4;svg+='<path d="M32 '+y(v)+'H'+(W-13)+'" stroke="#dbe4e4"/><text x="26" y="'+(y(v)+4)+'" text-anchor="end" fill="#526971" font-size="11">'+v+'</text>'}
+ for(let i of [0,4,8,12,16,20,23])svg+='<text x="'+x(i)+'" y="'+(H-8)+'" text-anchor="middle" fill="#526971" font-size="11">'+String(i).padStart(2,'0')+'</text>';
+ for(let j of [2,0,1]){let coords=series.map((r,i)=>x(i)+','+y(r[j])).join(' ');svg+='<polyline points="'+coords+'" fill="none" stroke="'+['#142f36','#007465','#727ac4'][j]+'" stroke-width="'+[3.6,2.6,2.2][j]+'" stroke-dasharray="'+['none','6 3','2 4'][j]+'" stroke-linejoin="round" stroke-linecap="round"/>'}
+ for(let [i,r] of series.entries())svg+='<circle cx="'+x(i)+'" cy="'+y(r[0])+'" r="5" fill="transparent"><title>'+i+':00 · Observed '+r[0].toFixed(1)+' · Day type '+r[1].toFixed(1)+' · Last week '+r[2].toFixed(1)+'</title></circle>';
+ el('curve').innerHTML=svg+'</svg>';
+ let peak=series.map(r=>r[0]).indexOf(Math.max(...series.map(r=>r[0]))), peakRow=series[peak];
+ el('peak').textContent='Demand peaked at '+String(peak).padStart(2,'0')+':00 with '+peakRow[0].toFixed(1)+' rentals on average. The day-type forecast averaged '+peakRow[1].toFixed(1)+' for that hour.';
+}
+el('exportBike').onclick=()=>{const a=document.createElement('a'),u=URL.createObjectURL(new Blob([['day,hour,workday,actual,last_week,four_weeks,day_type,fallback',...selected].join('\n')],{type:'text/csv'}));a.href=u;a.download='bike_forecasts.csv';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)};
+['month','kind','pairs'].forEach(k=>el(k).onchange=draw);
+window.addEventListener('resize',draw);window.addEventListener('tabchange',draw);draw()
+})();
+</script></main>
+</body></html>

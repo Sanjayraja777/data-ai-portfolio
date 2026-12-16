@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="400" viewBox="0 0 960 400">
+<title>Monthly forecast errors on later dates</title>
+<rect width="960" height="400" rx="15" fill="#f3f7f6"/>
+<g font-family="Arial, sans-serif" fill="#16353d">
+<text x="38" y="48" font-size="26" font-weight="bold">The day-type median beat last week in all six test months</text>
+<text x="38" y="82" font-size="17" fill="#50676c">Mean absolute error in rentals per hour. Lower is better.</text>
+<rect x="594" y="69" width="14" height="14" rx="2" fill="#7a86ab"/><text x="618" y="82" font-size="17">Last week</text>
+<rect x="746" y="69" width="14" height="14" rx="2" fill="#007465"/><text x="770" y="82" font-size="17">Day type</text>
+<path d="M38 302H922" stroke="#bfd1ce"/><text x="116" y="332" text-anchor="middle" font-size="17">Jul</text><rect x="72" y="165.24197580645162" width="40" height="136.75802419354838" fill="#7a86ab"/>
+<text x="92" y="157.24197580645162" text-anchor="middle" font-size="16" font-weight="bold">64.2</text><rect x="120" y="203.92981854838712" width="40" height="98.0701814516129" fill="#007465"/>
+<text x="140" y="195.92981854838712" text-anchor="middle" font-size="16" font-weight="bold">46.0</text><text x="261" y="332" text-anchor="middle" font-size="17">Aug</text><rect x="217" y="212.07048387096773" width="40" height="89.92951612903225" fill="#7a86ab"/>
+<text x="237" y="204.07048387096773" text-anchor="middle" font-size="16" font-weight="bold">42.2</text><rect x="265" y="222.41272177419353" width="40" height="79.58727822580646" fill="#007465"/>
+<text x="285" y="214.41272177419353" text-anchor="middle" font-size="16" font-weight="bold">37.4</text><text x="406" y="332" text-anchor="middle" font-size="17">Sep</text><rect x="362" y="170.46658333333335" width="40" height="131.53341666666665" fill="#7a86ab"/>
+<text x="382" y="162.46658333333335" text-anchor="middle" font-size="16" font-weight="bold">61.8</text><rect x="410" y="206.71504166666665" width="40" height="95.28495833333334" fill="#007465"/>
+<text x="430" y="198.71504166666665" text-anchor="middle" font-size="16" font-weight="bold">44.7</text><text x="551" y="332" text-anchor="middle" font-size="17">Oct</text><rect x="507" y="159.08843220338986" width="40" height="142.91156779661014" fill="#7a86ab"/>
+<text x="527" y="151.08843220338986" text-anchor="middle" font-size="16" font-weight="bold">67.1</text><rect x="555" y="182.1243220338983" width="40" height="119.87567796610169" fill="#007465"/>
+<text x="575" y="174.1243220338983" text-anchor="middle" font-size="16" font-weight="bold">56.3</text><text x="696" y="332" text-anchor="middle" font-size="17">Nov</text><rect x="652" y="136.28125348189414" width="40" height="165.71874651810586" fill="#7a86ab"/>
+<text x="672" y="128.28125348189414" text-anchor="middle" font-size="16" font-weight="bold">77.8</text><rect x="700" y="175.5957729805014" width="40" height="126.40422701949859" fill="#007465"/>
+<text x="720" y="167.5957729805014" text-anchor="middle" font-size="16" font-weight="bold">59.3</text><text x="841" y="332" text-anchor="middle" font-size="17">Dec</text><rect x="797" y="162.90698113207546" width="40" height="139.09301886792454" fill="#7a86ab"/>
+<text x="817" y="154.90698113207546" text-anchor="middle" font-size="16" font-weight="bold">65.3</text><rect x="845" y="171.23177897574126" width="40" height="130.76822102425874" fill="#007465"/>
+<text x="865" y="163.23177897574126" text-anchor="middle" font-size="16" font-weight="bold">61.4</text><text x="38" y="374" font-size="15" fill="#50676c">Capital Bikeshare   /   UCI Bike Sharing   /   4,376 observed hours from July through December 2012</text></g></svg>
